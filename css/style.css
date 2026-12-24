@@ -21,9 +21,9 @@ body[data-t="3"]{--a:#f4b96a;--b:#fbeab4;--h1:#dfb25c;--h2:#c08a34;--h3:#8c5f26;
 #stars svg{width:40px;height:40px;fill:#26314926;transition:transform .4s cubic-bezier(.3,2.4,.5,1),fill .2s;transform:scale(.6)}
 #stars .on{fill:#ffd56a;transform:scale(1.15)}
 .tile{cursor:pointer;outline:none}.tile:focus-visible .face{stroke:#fff;stroke-width:3}
-.lift{transition:transform .1s cubic-bezier(.3,2,.5,1)}.lit .lift{transform:translateY(-8px)}.tile:active .lift{transform:translateY(4px)}
+.lift{transition:transform .05s ease-out}.lit .lift{transform:translateY(-8px)}.tile:active .lift{transform:translateY(9px) scale(.96)}
 .face{fill:var(--top);transition:fill .3s}.lit .face{fill:var(--lit)}
-.spin{transition:transform .11s cubic-bezier(.3,1.5,.5,1)}
+.spin{transition:transform .08s cubic-bezier(.2,1.6,.4,1)}
 body{--edge:#3b2a20;--off:#a5896c;--on:#ffeac2;--det:#6e4326}
 body[data-t="1"]{--edge:#fbf0d8;--off:#6d5136;--on:#1c78bd;--det:#bff0ff}
 body[data-t="2"]{--edge:#241e40;--off:#595273;--on:#ffcf5c;--det:#fff}

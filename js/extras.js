@@ -18,9 +18,9 @@ function playBar(){
   if(!sound||document.hidden)return;
   ac();
   const t=audio.currentTime+.05,ch=CH[T][bar%4],base=BASE[T],f=s=>base*2**(s/12);
-  ch.forEach(s=>voice(f(s+12),'sawtooth',t,4.2,.018,900));
-  if(layers>=2)ARP.forEach((k,i)=>voice(f(ch[k]+24),'triangle',t+i*.5,.45,.03,2600));
-  if(layers>=3)[0,2].forEach(b=>voice(f(ch[0]),'sine',t+b,1.8,.12,500));
+  ch.forEach(s=>voice(f(s+12),'sawtooth',t,4.2,.03,900));
+  if(layers>=2)ARP.forEach((k,i)=>voice(f(ch[k]+24),'triangle',t+i*.5,.45,.045,2600));
+  if(layers>=3)[0,2].forEach(b=>voice(f(ch[0]),'sine',t+b,1.8,.16,500));
 }
 function music(n){
   layers=n;

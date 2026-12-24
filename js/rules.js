@@ -17,7 +17,7 @@ function decorate(){
   tiles.forEach((t,i)=>{
     const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.pointerEvents='none';
     g.innerHTML=(t.fixed?'<g transform="translate(20 8)">'+P('-12 0-7-12 3-14 0 2','#d5dbd6')+P('3-14 12-3 10 2 0 2','#7f8b90')+'</g>':'')
-      +(t.twin!=null?'<path d="M14 12a8 6 0 1 0 8 6M28 12a8 6 0 1 1-8 6" fill="none" stroke="#fff" stroke-width="3"/>':'')
+      +(t.twin!=null?'<circle r="9" fill="none" stroke="#ffd56a" stroke-width="3"/>':'')
       +'<path class="ice" d="M-40 0L-20-30H20L40 0L20 26H-20Z"/>'+(t.perch?`<g class="perch" transform="translate(0 -4) scale(1.3)">${crow}</g>`:'')
       +`<g class="post" transform="translate(0 4)">${tower}</g>`;
     t.el.querySelector('.lift').appendChild(g);

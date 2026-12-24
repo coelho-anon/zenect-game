@@ -7,7 +7,7 @@ function ac(){
     const comp=audio.createDynamicsCompressor();comp.connect(audio.destination);
     master=audio.createGain();master.gain.value=.9;master.connect(comp);
     sfxBus=audio.createGain();sfxBus.gain.value=.8;sfxBus.connect(master);
-    musicBus=audio.createGain();musicBus.gain.value=.28;musicBus.connect(master);
+    musicBus=audio.createGain();musicBus.gain.value=.85;musicBus.connect(master);
     noiseB=audio.createBuffer(1,audio.sampleRate*.5,audio.sampleRate);
     const d=noiseB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     addEventListener('pointerdown',()=>audio.resume());
