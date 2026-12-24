@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><meta name="theme-color" content="#10283f">
 <title>ZENECT</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,6 +18,7 @@
 <button class="btn" id="soundBtn" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M17 9q3 3 0 6"/></svg></button>
 <button class="btn" id="reset" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M7 2v5h5"/></svg></button>
 <button class="btn" id="mapBtn" aria-label="Mapa do reino"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
+<button class="btn" id="install" aria-label="Instalar app" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
 <button class="btn" id="next" aria-label="Próxima fase"><svg viewBox="0 0 24 24"><path d="M8 5l10 7-10 7z"/></svg></button>
 </div>
 </main>
@@ -33,6 +35,8 @@
 <script src="js/finale.js"></script>
 <script src="js/weather.js"></script>
 <script src="js/extras.js"></script>
+<script src="js/map.js"></script>
+<script src="js/pwa.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
