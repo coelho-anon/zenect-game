@@ -3,7 +3,7 @@
 
 const at=id=>tr(tiles[id].x,tiles[id].y-8);
 function finish(){
-  won=true;completed=Math.max(completed,level+1);
+  won=true;const fresh=level+1>completed;completed=Math.max(completed,level+1);
   save('zenectCompleted',completed);save('zenectLevel',(level+1)%10);
   document.body.classList.add('bars');
   const STEP=1100;let end=0;
@@ -35,7 +35,7 @@ function finish(){
     outro(()=>{
       document.body.classList.remove('bars');
       stars(moves<=par?3:moves<=par*1.6?2:1);
-      $('next').disabled=false;$('next').classList.add('go');pips();
+      $('next').disabled=false;$('next').classList.add('go');pips();later(()=>showMap(fresh),2400);
     });
   },calm?600:end+900);
 }

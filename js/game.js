@@ -35,20 +35,20 @@ function pips(){
   }
 }
 function go(i){level=i;save('zenectLevel',i);makeLevel()}
-function refuse(i){bounce(tiles[i].el.querySelector('.lift'));tone(150,.08)}
+function refuse(i){bounce(tiles[i].el.querySelector('.lift'));sfx.refuse()}
 function rotate(i){
   const t=tiles[i];
   if(placing)return place(i);
   if(won||!t.base.length||t.fixed||t.crow)return refuse(i);
-  if(t.ice){t.ice=false;tone(1200,.12,0,'triangle');burst(t.x,t.y-8,8);paint();return}
+  if(t.ice){t.ice=false;sfx.ice();burst(t.x,t.y-8,8);paint();return}
   t.rot++;if(t.twin!=null)tiles[t.twin].rot++;
-  moves++;tone(rnd(170,230),.06,0,'triangle');buzz(8);
+  moves++;sfx.turn();buzz(8);
   check();
 }
 const reached=()=>paths.filter(p=>from(p[0]).has(p.at(-1)));
 function check(){
   const lit=paint(),gain=lit.size-litCount;litCount=lit.size;
-  for(let k=0;k<Math.min(gain,4);k++)tone(note(lit.size+k),.4,k*.12);
+  for(let k=0;k<Math.min(gain,4);k++)sfx.link(lit.size+k,k*.12);
   const n=reached().length;
   if(n>doneN){const g=tiles[reached().at(-1).at(-1)];[0,2,4].forEach((k,j)=>tone(note(k+5),.9,j*.18));burst(g.x,g.y-20,8)}
   doneN=n;music(n);

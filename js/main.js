@@ -13,7 +13,7 @@ document.addEventListener('pointerdown',e=>{
   bg.querySelectorAll('.deco').forEach(el=>{const r=el.getBoundingClientRect();if(Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY)<80)bounce(el)});
 });
 const icon=()=>$('soundBtn').classList.toggle('off',!sound);
-$('soundBtn').onclick=()=>{sound=!sound;save('zenectSound',sound);icon();tone(note(4),.15)};
+$('soundBtn').onclick=()=>{sound=!sound;save('zenectSound',sound);icon();music(layers);tone(note(4),.15)};
 $('reset').onclick=restart;
 $('next').onclick=()=>{if(won)go((level+1)%10)};
 icon();makeLevel();

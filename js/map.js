@@ -26,6 +26,7 @@ function world(){
   let h='';
   [['#5f925f',1560],['#7fae6c',1150],['#8a7aa6',700],['#cfd8e6',330]].forEach(([c,y])=>h+=`<path d="M0 ${y}L60 ${y-40} 130 ${y-10} 220 ${y-55} 300 ${y-15} 360 ${y-45}V0H0Z" fill="${c}"/>`);
   h=`<rect width="360" height="1620" fill="#4f8357"/>`+h;
+  // rio e montanhas
   h+='<path d="M-10 1330C90 1260 250 1400 370 1290" fill="none" stroke="#3f97a8" stroke-width="34"/><path d="M-10 1330C90 1260 250 1400 370 1290" fill="none" stroke="#bfefff" stroke-width="3" stroke-dasharray="10 28" class="flow"/>';
   for(const [x,y,s] of [[50,170,1.6],[300,120,2],[180,70,1.3],[330,330,1.1]])h+=place2(x,y,P('-40 30 0-35 0 30','#9aa6c4')+P('0-35 40 30 0 30','#66708f')+P('-12-16 0-35 12-16 3-20-3-12','#fff'),s);
   const items=[];

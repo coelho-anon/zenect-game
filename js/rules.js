@@ -25,6 +25,7 @@ function decorate(){
 }
 function resetRules(){placing=false;towers=[];tiles.forEach(t=>{t.ice=false;t.crow=!!t.perch;t.el.classList.remove('cov','towered')})}
 function onWeather(kind){
+  sfx.weather(kind);
   if(!tiles||!tiles[0].el||won)return;
   if(kind==='snow')for(let n=0;n<3;n++){const t=pick(tiles.filter(t=>t.base.length&&!t.fixed));t.ice=true}
   if(kind==='rain')tiles.forEach(t=>t.ice=false);
@@ -45,7 +46,7 @@ function meter(){const n=covered(towers).length;$('stars').innerHTML=Array.from(
 function place(i){
   if(!spots().includes(i))return refuse(i);
   towers=towers.includes(i)?towers.filter(x=>x!==i):[...towers,i].slice(-2);
-  tone(note(towers.length*2),.25);
+  sfx.place();
   const c=covered(towers);
   tiles.forEach((t,j)=>{t.el.classList.toggle('towered',towers.includes(j));t.el.classList.toggle('cov',c.includes(j))});
   meter();
